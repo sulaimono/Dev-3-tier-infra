@@ -39,7 +39,7 @@ variable "k8s_role_elb" {
 }
 
 variable "k8s_role_internal_elb" {
-  description = "Kubernetes Tag to the public subnet for the creation of its internal lb"
+  description = "Kubernetes Tag to the private subnet for the creation of its internal lb"
   type        = string
 }
 
@@ -47,3 +47,28 @@ variable "kubernetes_version" {
   description = "Kubernetes version to be pinned"
   type        = string
 }
+
+# variable "namespace" {
+#   description = "The ArgoCD namespace"
+#   type        = string
+# }
+
+variable "cluster_admin_arns" {
+  description = "Cluster admin role for the project"
+  type        = list(string)
+}
+
+# variable "gitops_ssh_private_key" {
+#   description = "Ssh Private Key"
+#   type        = string
+# }
+
+# variable "gitops_repo_url" {
+#   description = "gitops repo url"
+#   type        = string
+# }
+
+# variable "argocd_chart_version" {
+#   description = "Chart Version"
+#   type        = string
+# }

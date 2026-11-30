@@ -29,4 +29,37 @@ module "eks" {
   priv_subnet1       = module.vpc.priv_subnet1
   priv_subnet2       = module.vpc.priv_subnet2
   depends_on         = [module.iam]
+  cluster_admin_arns = var.cluster_admin_arns
 }
+
+/*
+resource "helm_release" "argocd" {
+  name             = "argocd"
+  repository       = "https://argoproj.github.io/argo-helm"
+  chart            = "argo-cd"
+  version          = var.argocd_chart_version
+  namespace        = var.namespace
+  create_namespace = true
+  wait             = true
+  atomic           = true
+  timeout          = 600
+
+  values = [
+    file("${path.module}/config/argocd-values.yaml"),
+    yamlencode({
+      configs = {
+        repositories = {
+          gitops = {
+            name          = "gitops"
+            type          = "git"
+            url           = var.gitops_repo_url
+            sshPrivateKey = var.gitops_ssh_private_key
+          }
+        }
+      }
+    }),
+  ]
+
+  depends_on = [module.eks] # waits for the access entries, not just the cluster
+}
+*/

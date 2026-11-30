@@ -27,3 +27,8 @@ variable "cluster_role_arn" {
   description = "Cluster level Iam role for the project"
   type        = string
 }
+
+variable "cluster_admin_arns" {
+  description = "Cluster admin role for the project"
+  type        = list(string)
+}
