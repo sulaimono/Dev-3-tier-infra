@@ -1,5 +1,5 @@
 module "vpc" {
-  source = "./modules/aws_vpc"
+  source = "../modules/aws_vpc"
 
   project_name            = var.project_name
   aws_region              = var.aws_region
@@ -13,14 +13,14 @@ module "vpc" {
 }
 
 module "iam" {
-  source = "./modules/aws_iam"
+  source = "../modules/aws_iam"
 
   project_name = var.project_name
 }
 
 
 module "eks" {
-  source = "./modules/aws_eks"
+  source = "../modules/aws_eks"
 
   project_name       = var.project_name
   cluster_role_arn   = module.iam.cluster_role_arn
